@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxury Laminado 18K</title>
+<meta name="claude:search" content="Tienda de joyería en oro laminado 18K con cadenas, pulseras, anillos y sets para hombre, dama, pareja y fe. Cada joya muestra su precio con descuento pagando por adelantado frente al precio contraentrega, combos de 2 y 3 piezas con ahorro, fecha estimada de entrega en Colombia y pedido por WhatsApp. Estilo de joyería premium en negro esmeralda y dorado.">
+<meta name="description" content="Joyería en oro laminado 18K. Hasta 20% menos pagando ya, envío gratis, o paga al recibir en toda Colombia. Pide en 1 minuto por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="topbar"><div class="marq"><span>Hasta <b>20% menos</b> pagando ya + envío gratis</span><span>Paga al recibir en toda Colombia</span><span>Lleva 2 y ahorra <b id="tb2"></b> · lleva 3 y ahorra <b id="tb3"></b></span><span>Garantía escrita de 2 años contra decoloración</span></div></div>
+<header class="hd">
+  <div class="w hdr">
+    <a href="#" class="logo" aria-label="Inicio"><span class="lg1">LUXURY</span><span class="lg2">LAMINADO</span><span class="seal">18K</span></a>
+    <nav class="nav" id="nav"></nav>
+    <button class="cartbtn" id="cartbtn" type="button" aria-label="Ver pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b id="cartn">0</b></button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="w herog">
+      <div class="herot">
+        <p class="eyebrow">Joyería en oro laminado 18K</p>
+        <h1>Brilla como oro.<br><em>Se paga como laminado.</em></h1>
+        <p class="lead">Cadenas, pulseras y sets para él, para ella y en pareja. Paga al recibir, o <b>paga ya y ahorra hasta 20%</b> con envío gratis.</p>
+        <div class="cta"><a class="btn gold shine" href="#catalogo">Ver joyas con descuento →</a></div>
+        <ul class="ticks"><li>Envíos a toda Colombia</li><li>Pedido por WhatsApp en 1 minuto</li><li>Garantía escrita 2 años</li></ul>
+      </div>
+      <a class="heroimg" id="heroimg" href="#"></a>
+    </div>
+  </section>
+
+  <section class="trust w">
+    <div><i>✦</i><b>Oro laminado 18K</b><span>No es un simple baño de color</span></div>
+    <div><i>✦</i><b>Paga al recibir</b><span>Contraentrega en toda Colombia</span></div>
+    <div><i>✦</i><b>Envío gratis</b><span>pagando por adelantado</span></div>
+    <div><i>✦</i><b>Garantía 2 años</b><span>contra decoloración</span></div>
+  </section>
+
+  <section class="w sec" id="catalogo">
+    <p class="eyebrow dk">Colección</p>
+    <h2>Las más pedidas esta semana</h2>
+    <p class="sub">Precio con descuento pagando ya. Toca una joya para ver combos y fecha de entrega.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="combo">
+    <div class="w combog">
+      <div><p class="eyebrow">Combos</p><h2>Entre más llevas, más ahorras</h2><p>El descuento se aplica solo en tu pedido. Arma tu combo: cadena + pulsera, un set para ti y otro para regalar.</p></div>
+      <div class="tiers"><div><b>2 piezas</b><span id="c2"></span></div><div class="hot"><b>3 piezas</b><span id="c3"></span></div></div>
+    </div>
+  </section>
+
+  <section class="w sec oro" id="oro"></section>
+
+  <section class="w sec" id="como">
+    <p class="eyebrow dk">Así de fácil</p>
+    <h2>Cómo comprar</h2>
+    <ol class="steps">
+      <li><b>Elige tu joya</b><span>Y cuántas piezas llevas: con 2 o 3 ahorras más.</span></li>
+      <li><b>Elige cómo pagar</b><span>Pagas ya con descuento y envío gratis, o pagas al recibir.</span></li>
+      <li><b>Envía por WhatsApp</b><span>Tu pedido llega escrito. Confirmamos y despachamos.</span></li>
+      <li><b>Recíbelo en casa</b><span>Te mandamos la guía para que sigas tu paquete.</span></li>
+    </ol>
+  </section>
+
+  <section class="w sec faq" id="faq">
+    <p class="eyebrow dk">Resolvemos tus dudas</p>
+    <h2>Preguntas frecuentes</h2>
+    <div id="faqs"></div>
+  </section>
+</main>
+
+<section id="pview" class="pview" hidden></section>
+
+<aside id="cart" class="cart" hidden aria-label="Tu pedido">
+  <div class="cartin">
+    <div class="carth"><h2>Tu pedido</h2><button type="button" class="x" id="cartx" aria-label="Cerrar">×</button></div>
+    <div id="cartitems"></div>
+    <form id="ord" novalidate>
+      <fieldset class="pay"><legend>¿Cómo quieres pagar?</legend>
+        <label class="opt"><input type="radio" name="pago" value="anticipado" checked><span><b>Pago anticipado</b> <em class="pill">Ahorras + envío gratis</em><br><small>Nequi o Mercado Pago (tarjeta, PSE)</small></span></label>
+        <label class="opt"><input type="radio" name="pago" value="contraentrega"><span><b>Contraentrega</b><br><small>Pagas en efectivo cuando te llega</small></span></label>
+      </fieldset>
+      <label class="gift"><input type="checkbox" id="gift"> Agregar caja de regalo <b id="giftp"></b></label>
+      <div id="totals"></div>
+      <div class="fields">
+        <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+        <label>Celular (WhatsApp)<input name="celular" required inputmode="tel" autocomplete="tel"></label>
+        <label>Cédula<input name="cedula" required inputmode="numeric"></label>
+        <label>Ciudad / municipio<input name="ciudad" required autocomplete="address-level2"></label>
+        <label>Barrio<input name="barrio" required></label>
+        <label>Dirección<input name="direccion" required autocomplete="street-address"></label>
+        <label>Punto de referencia (opcional)<input name="referencia"></label>
+        <label>Correo (opcional)<input name="correo" type="email" autocomplete="email"></label>
+        <label class="full">Nota (opcional)<textarea name="nota" rows="2"></textarea></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn gold shine big" type="submit">Enviar pedido por WhatsApp →</button>
+      <p class="fine">Al enviar se abre WhatsApp con tu pedido escrito. Te confirmamos en el horario de atención.</p>
+    </form>
+  </div>
+</aside>
+
+<div id="done" class="done" hidden></div>
+
+<footer class="ft">
+  <div class="w ftg">
+    <div><span class="logo sm"><span class="lg1">LUXURY</span><span class="lg2">LAMINADO</span><span class="seal">18K</span></span><p>Joyería en oro laminado 18K. Envíos a toda Colombia.</p></div>
+    <div><b>Atención</b><p id="horarioF"></p><p id="waF"></p></div>
+    <div><b>Políticas</b><p>Envíos por transportadora: <span id="diasF"></span> días hábiles según ciudad. Cambios por defecto de fábrica según garantía. La garantía no cubre mal uso (golpes, químicos, cloro, perfume directo).</p></div>
+  </div>
+</footer>
+
+<a class="wafloat" id="wafloat" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span>¿Dudas? Escríbenos</span></a>
+
+<div class="sticky" id="sticky" hidden></div>
+
+<script src="config.js"></script>
+<script src="data/products.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
