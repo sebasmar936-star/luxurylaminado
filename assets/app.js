@@ -61,7 +61,7 @@ const oroHTML = () => `
       <tr><td>Brillo</td><td class="y">De oro 18K</td><td class="n">Dorado que se apaga</td><td>De oro</td></tr>
       <tr><td>Color</td><td class="y">Más resistente, dura con cuidado básico</td><td class="n">Se pela rápido</td><td>Permanente</td></tr>
       <tr><td>Precio</td><td class="y">Desde ${cop(Math.min(...P.map(p => p.pa)))}</td><td>Bajo</td><td class="n">Muy alto</td></tr>
-      <tr><td>Garantía</td><td class="y">${T.garantia ? 'Escrita, ' + esc(T.garantia.split('(')[0].trim()) : 'Por defecto de fábrica'}</td><td class="n">Casi nunca</td><td>Depende</td></tr>
+      <tr><td>Garantía</td><td class="y">10 días por defecto o cambio de color</td><td class="n">Casi nunca</td><td>Depende</td></tr>
     </table>
   </div>
   <div>
@@ -74,12 +74,15 @@ $('#oro').innerHTML = oroHTML();
 
 const FAQ = [
   ['¿Qué es el oro laminado 18K?', 'Una joya con base metálica a la que se le adhiere oro de 18K con calor y presión. No es un baño de color: la capa de oro es mucho más resistente. Se ve como oro y cuesta mucho menos.'],
-  ['¿Se pone negro o verde?', 'Con uso normal no. Para que dure: evita cloro, perfume directo y químicos, y guárdala seca.' + (T.garantia ? ' Además tienes garantía de ' + T.garantia + '.' : '')],
+  ['¿Tengo que pagar en la página?', 'No. En la página solo eliges tu joya y llenas tus datos. Al tocar "Enviar por WhatsApp" nos llega tu pedido escrito y te confirmamos. Si eliges pagar ya, te mandamos el link de pago por WhatsApp después de confirmar.'],
+  ['¿Qué pasa después de enviar mi pedido?', 'Te escribimos por WhatsApp para confirmar tus datos. Despachamos y te mandamos la guía de la transportadora para que sigas tu paquete. Si es contraentrega, pagas en efectivo cuando te llega.'],
+  ['¿Se pone negro o verde?', 'Con uso normal no. Para que dure: evita cloro, perfume directo y químicos, y guárdala seca.'],
+  ['¿Por qué la garantía es de 10 días?', 'No es porque la joya sea falsa: es oro laminado 18K. Un defecto de fabricación se nota en los primeros días, y para eso son los 10 días. Después, el brillo depende sobre todo del cuidado (perfume, cloro, sudor, agua de mar), por eso las garantías del oro laminado son cortas.'],
   ['¿Por qué es más barato pagando ya?', `Porque nos ahorramos el costo de recaudo y de devoluciones del pago contraentrega, y te lo pasamos a ti: pagas 20% menos que el precio regular y el envío es gratis. El precio regular es el que pagas en contraentrega.`],
   ['¿Cómo pago?', 'Pagas ya por Nequi o Mercado Pago (tarjeta, PSE) con descuento y envío gratis, o pagas en efectivo cuando te llega (contraentrega).'],
   ['¿Cuánto tarda el envío?', `Entre ${T.entregaMin} y ${T.entregaMax} días hábiles según tu ciudad. Te enviamos la guía por WhatsApp para que sigas tu paquete.`],
-  ['¿Es seguro pagar antes?', 'Sí. Te enviamos el link oficial de Mercado Pago con el valor exacto de tu pedido. Si prefieres, eliges contraentrega y pagas al recibir.'],
-  ['¿Puedo cambiar mi joya?', 'Sí, por defecto de fábrica. Escríbenos por WhatsApp con fotos y lo revisamos.'],
+  ['¿Es seguro pagar antes?', 'Sí. Primero confirmamos tu pedido por WhatsApp y después te enviamos el link oficial de Mercado Pago (o Nequi) con el valor exacto. Si prefieres, eliges contraentrega y pagas al recibir.'],
+  ['¿Puedo cambiar mi joya?', 'Sí, dentro de los 10 días desde que la recibes, si tiene un defecto de fábrica o cambia de color. Escríbenos por WhatsApp con fotos y tu número de pedido.'],
 ];
 $('#faqs').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
@@ -138,20 +141,21 @@ const view = id => {
         <p class="lbl">Elige tu oferta</p>
         <div class="bund" id="bund"></div>
         ${bump ? `<label class="bump"><input type="checkbox" id="bumpck"><img src="${esc(bump.img[0])}" alt=""><span>Agrégale <b>${esc(bump.n)}</b> por <b>${cop(bump.pa)}</b> <s>${cop(bump.pc)}</s> y tu pedido entra al descuento por piezas.</span></label>` : ''}
-        <div class="acts"><button class="btn gold shine big" type="button" id="buy">Comprar ahora →</button><button class="btn line" type="button" id="add">Agregar al pedido y seguir viendo</button></div>
+        <div class="acts"><button class="btn gold shine big" type="button" id="buy">Pedir ahora →</button><button class="btn line" type="button" id="add">Agregar y seguir viendo otras joyas</button></div>
+        <p class="nopay">🔒 Aquí no pagas nada: llenas tus datos y tu pedido nos llega por WhatsApp.</p>
         <p class="eta">🚚 Pide hoy y recíbelo ${eta()} (aprox.)</p>
         <div class="shipbox"><h4>Envío según la forma de pago</h4>
           <div><span>💳</span><span><span class="g">Pagando ya: envío GRATIS</span> y ${cop(p.pc - p.pa)} menos por pieza (-${pct(p)}%). Nequi, tarjeta o PSE con Mercado Pago.</span></div>
           <div><span>🚚</span><span><b>Contraentrega:</b> pagas el precio regular ${cop(p.pc)} en efectivo al recibir, con el envío incluido. Confirmamos tu pedido por WhatsApp antes de despacharlo.</span></div></div>
         <div class="paychips"><span>NEQUI</span><span>MERCADO PAGO</span><span>TARJETA</span><span>PSE</span><span>CONTRAENTREGA</span></div>
-        <div class="sure"><span>Oro laminado 18K</span><span>Envío a toda Colombia</span>${T.garantia ? '<span>Garantía escrita 2 años</span>' : ''}<span>Atención por WhatsApp</span></div>
+        <div class="sure"><span>Oro laminado 18K</span><span>Envío a toda Colombia</span><span>Garantía 10 días</span><span>Atención por WhatsApp</span></div>
       </div>
     </div></div>
     <div class="pdetail">
       <section class="w sec"><p class="eyebrow dk">Detalles</p><h2>Características</h2>
         <div class="specs">${specs}<div><b>Categoría</b>${esc(p.cat)}</div><div><b>Para</b>${esc(p.seg.map(s => OJO[s] || s).join(', '))}</div><div><b>Envío</b>${T.entregaMin} a ${T.entregaMax} días hábiles</div></div>
         <p class="lbl" style="color:var(--gold3);margin-top:30px">Lo que recibes</p>
-        <div class="inbox"><div><i>✓</i><span>${esc(p.n)}<small>Revisada antes de despacharla.</small></span></div><div><i>✓</i><span>Garantía escrita<small>${esc(T.garantia || 'Por defecto de fábrica')}</small></span></div><div><i>✓</i><span>Guía de envío por WhatsApp<small>Para que sigas tu paquete.</small></span></div><div><i>✓</i><span>Caja de regalo opcional<small>+${cop(T.cajaRegalo)} al finalizar tu pedido.</small></span></div></div>
+        <div class="inbox"><div><i>✓</i><span>${esc(p.n)}<small>Revisada antes de despacharla.</small></span></div><div><i>✓</i><span>Garantía de 10 días<small>Por defecto de fábrica o cambio de color.</small></span></div><div><i>✓</i><span>Guía de envío por WhatsApp<small>Para que sigas tu paquete.</small></span></div><div><i>✓</i><span>Caja de regalo opcional<small>+${cop(T.cajaRegalo)} al finalizar tu pedido.</small></span></div></div>
       </section>
       <section class="w sec oro">${oroHTML()}</section>
       ${rel.length ? `<section class="w sec"><p class="eyebrow dk">Combínala</p><h2>También te puede gustar</h2><div class="related">${rel.map(card).join('')}</div></section>` : ''}
@@ -174,7 +178,7 @@ const view = id => {
       ? `Precio pagando ya, con envío gratis. Al recibir: ${cop(q * p.pc - descPiezas(q))}.`
       : `Pagas en efectivo al recibir. Pagando ya te queda en ${cop(q * p.pa - descPiezas(q))} con envío gratis.`;
     const st = $('#sticky'); st.hidden = false;
-    st.innerHTML = `<div class="s1">${q > 1 ? q + ' unidades' : m === 'anticipado' ? 'Pagando ya' : 'Al recibir'}<b>${cop(tot)}</b>${reg > tot ? `<s>${cop(reg)}</s>` : ''}</div><button class="btn gold shine" type="button" id="buy2">Comprar ahora →</button>`;
+    st.innerHTML = `<div class="s1">${q > 1 ? q + ' unidades' : m === 'anticipado' ? 'Pagando ya' : 'Al recibir'}<b>${cop(tot)}</b>${reg > tot ? `<s>${cop(reg)}</s>` : ''}</div><button class="btn gold shine" type="button" id="buy2">Pedir ahora →</button>`;
     $('#buy2').onclick = buy;
   };
   const addAll = () => {
@@ -186,7 +190,7 @@ const view = id => {
   v.addEventListener('change', e => { if (e.target.name === 'pm' || e.target.name === 'qty') draw(); });
   draw();
   $('#buy').onclick = buy;
-  $('#add').onclick = () => { addAll(); $('#add').textContent = 'Agregado ✓ Sigue viendo'; setTimeout(() => { $('#add').textContent = 'Agregar al pedido y seguir viendo'; }, 1600); };
+  $('#add').onclick = () => { addAll(); $('#add').textContent = 'Agregado ✓ Tu pedido está en "Mi pedido"'; setTimeout(() => { $('#add').textContent = 'Agregar y seguir viendo otras joyas'; }, 2200); };
   $('#back').onclick = () => { location.hash = 'catalogo'; };
   $('#wafloat').href = waLink(`Hola, tengo una duda sobre: ${p.n} (ref ${p.id})`);
   window.scrollTo(0, 0);
@@ -260,8 +264,9 @@ $('#ord').addEventListener('submit', e => {
   const url = waLink(L.join('\n'));
   $('#done').hidden = false;
   $('#done').innerHTML = `<div class="box"><h2 style="margin-top:0">¡Pedido ${esc(code)} listo!</h2>
-    <p>Toca el botón para enviarlo por WhatsApp. ${t.mode === 'anticipado' ? 'Te respondemos con el link de pago de Mercado Pago' + (T.nequi ? ' o el Nequi ' + esc(T.nequi) : '') + ' por ' + esc(cop(t.total)) + '.' : 'Te confirmamos el pedido por WhatsApp antes de despacharlo.'}</p>
-    <a class="btn gold shine big" href="${esc(url)}" target="_blank" rel="noopener">Enviar por WhatsApp →</a>
+    <p><b>Falta un paso:</b> toca el botón verde. Se abre WhatsApp con tu pedido ya escrito: <b>solo toca la flecha de enviar ➤</b>.</p>
+    <p>${t.mode === 'anticipado' ? 'Te confirmamos el pedido y luego te mandamos el link de pago por ' + esc(cop(t.total)) + ' (Mercado Pago' + (T.nequi ? ' o Nequi ' + esc(T.nequi) : ' o Nequi') + ').' : 'Te escribimos para confirmar y lo despachamos. Pagas en efectivo cuando te llegue.'}</p>
+    <a class="btn wa big" href="${esc(url)}" target="_blank" rel="noopener">Enviar por WhatsApp ➤</a>
     <p class="fine">Si no se abre, escríbenos al +${esc(T.whatsapp)} con el código ${esc(code)}.</p>
     <button type="button" class="back" id="doneclose">Cerrar</button></div>`;
   $('#doneclose').onclick = () => { $('#done').hidden = true; };

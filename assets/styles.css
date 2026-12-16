@@ -284,3 +284,16 @@ h2{font-size:clamp(26px,3.6vw,40px)}
   .wafloat{bottom:84px;padding:12px}
   .pview .wafloat{bottom:84px}
 }
+
+/* --- claridad para clientes nuevos --- */
+.cartbtn .cartlbl{font:700 12px var(--sans);letter-spacing:.04em;margin-right:6px;white-space:nowrap}
+.cartbtn{white-space:nowrap}
+.nopay{margin:10px 0 0;font-size:13px;opacity:.85;text-align:center}
+.cart .howto{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(212,175,55,.12);font-size:14px;line-height:1.45}
+.btn.wa{background:#25D366;color:#fff;border:0}
+.btn.wa:hover{background:#1ebe5b}
+.garantia .gtxt{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.garantia h3{margin:0 0 8px;font-size:18px}
+.garantia p{line-height:1.6;margin:0 0 10px}
+@media (max-width:760px){.garantia .gtxt{grid-template-columns:1fr}.cartbtn .cartlbl{font-size:11px;margin-right:2px}.cartbtn{padding:6px 9px;gap:4px}}
+@media (max-width:420px){.hdr .logo{gap:4px;min-width:0}.hdr .lg1,.hdr .lg2{font-size:14px;letter-spacing:.08em}.hdr .seal{font-size:9px;padding:2px 4px}}
