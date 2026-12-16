@@ -14,6 +14,6 @@ window.TIENDA = {
   // Días hábiles de entrega estimados (despacho + transportadora)
   entregaMin: 2,
   entregaMax: 6,
-  // Garantía: dejar vacío hasta que el proveedor la confirme por escrito
-  garantia: "2 años contra decoloración (no cubre mal uso)",
+  // Garantía: la misma que da el proveedor (Dropi, Labodega): 10 días por cambio de color
+  garantia: "10 días desde que la recibes, por defecto de fábrica o cambio de color",
 };
