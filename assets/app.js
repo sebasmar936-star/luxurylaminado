@@ -22,6 +22,16 @@ const INTRO = {
   Anillos: 'Ajustable: se adapta a tu dedo sin que tengas que saber tu talla.',
 };
 
+const VID = T.videos || {};
+const PASOS = [
+  ['Eliges tu joya', 'Escoge la forma de pago y cuántas unidades quieres.'],
+  ['Tocas «Pedir ahora»', 'Llenas tus datos. Aquí no pagas nada.'],
+  ['Te confirmamos por WhatsApp', 'Revisamos tus datos contigo antes de despachar.'],
+  ['Despachamos', 'Te enviamos la guía para que sigas tu paquete.'],
+  ['Te llega a casa', `En ${T.entregaMin} a ${T.entregaMax} días hábiles. Si elegiste contraentrega, pagas al recibir.`],
+];
+const PFAQ = ['¿Qué es el oro laminado 18K?', '¿Por qué cuesta menos que el oro macizo?', '¿Tengo que pagar en la página?', '¿Por qué la garantía es de 10 días?', '¿Cuánto tarda el envío?'];
+
 // ---------- fecha estimada de entrega (días hábiles lun-vie, aproximada) ----------
 const habiles = n => { const d = new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) k++; } return d; };
 const fecha = d => d.toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
@@ -74,6 +84,7 @@ $('#oro').innerHTML = oroHTML();
 
 const FAQ = [
   ['¿Qué es el oro laminado 18K?', 'Una joya con base metálica a la que se le adhiere oro de 18K con calor y presión. No es un baño de color: la capa de oro es mucho más resistente. Se ve como oro y cuesta mucho menos.'],
+  ['¿Por qué cuesta menos que el oro macizo?', 'Porque no es una joya de oro macizo: es oro laminado 18K, una capa de oro de 18 quilates adherida con calor y presión sobre una base metálica. Así tiene el color y el brillo del oro 18K por una fracción del precio. Y vendemos directo, sin vitrina ni intermediarios.'],
   ['¿Tengo que pagar en la página?', 'No. En la página solo eliges tu joya y llenas tus datos. Al tocar "Enviar por WhatsApp" nos llega tu pedido escrito y te confirmamos. Si eliges pagar ya, te mandamos el link de pago por WhatsApp después de confirmar.'],
   ['¿Qué pasa después de enviar mi pedido?', 'Te escribimos por WhatsApp para confirmar tus datos. Despachamos y te mandamos la guía de la transportadora para que sigas tu paquete. Si es contraentrega, pagas en efectivo cuando te llega.'],
   ['¿Se pone negro o verde?', 'Con uso normal no. Para que dure: evita cloro, perfume directo y químicos, y guárdala seca.'],
@@ -125,7 +136,8 @@ const view = id => {
   v.innerHTML = `<div class="w">
     <button class="back" type="button" id="back">← Volver a la colección</button>
     <div class="pg">
-      <div class="pimg"><img src="${esc(p.img[0])}" alt="${esc(p.n)}"><span class="off">-${pct(p)}%<small>OFF</small></span></div>
+      <div class="pimg"><div class="pmain" id="pmain"><img src="${esc(p.img[0])}" alt="${esc(p.n)}"></div><span class="off">-${pct(p)}%<small>OFF</small></span>
+        ${VID[p.id] ? `<button type="button" class="pvid" id="pvid"><video src="img/videos/${esc(p.id)}.mp4" poster="img/videos/${esc(p.id)}.jpg" muted loop playsinline autoplay preload="metadata"></video><span><b>▶ ${esc(VID[p.id])}</b>Toca para verlo en grande. Video ilustrativo con la misma joya de la foto.</span></button>` : ''}</div>
       <div class="pinfo">
         <p class="eyebrow">${esc(OJO[p.seg[0]] || 'Oro laminado 18K')}${p.rank <= 8 ? ' · Top ' + p.rank + ' de la semana' : ''}</p>
         <h1>${esc(p.n)}</h1>
@@ -157,6 +169,10 @@ const view = id => {
         <p class="lbl" style="color:var(--gold3);margin-top:30px">Lo que recibes</p>
         <div class="inbox"><div><i>✓</i><span>${esc(p.n)}<small>Revisada antes de despacharla.</small></span></div><div><i>✓</i><span>Garantía de 10 días<small>Por defecto de fábrica o cambio de color.</small></span></div><div><i>✓</i><span>Guía de envío por WhatsApp<small>Para que sigas tu paquete.</small></span></div><div><i>✓</i><span>Caja de regalo opcional<small>+${cop(T.cajaRegalo)} al finalizar tu pedido.</small></span></div></div>
       </section>
+      <section class="w sec"><p class="eyebrow dk">Sin enredos</p><h2>Así funciona tu compra</h2>
+        <ol class="psteps">${PASOS.map(([t, d], i) => `<li><i>${i + 1}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></section>
+      <section class="w sec faq"><p class="eyebrow dk">Antes de pedir</p><h2>Preguntas rápidas</h2>
+        ${FAQ.filter(([q]) => PFAQ.includes(q)).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
       <section class="w sec oro">${oroHTML()}</section>
       ${rel.length ? `<section class="w sec"><p class="eyebrow dk">Combínala</p><h2>También te puede gustar</h2><div class="related">${rel.map(card).join('')}</div></section>` : ''}
     </div>`;
@@ -192,6 +208,16 @@ const view = id => {
   $('#buy').onclick = buy;
   $('#add').onclick = () => { addAll(); $('#add').textContent = 'Agregado ✓ Tu pedido está en "Mi pedido"'; setTimeout(() => { $('#add').textContent = 'Agregar y seguir viendo otras joyas'; }, 2200); };
   $('#back').onclick = () => { location.hash = 'catalogo'; };
+  if ($('#pvid')) {
+    let enVideo = false;
+    $('#pvid').onclick = () => {
+      enVideo = !enVideo;
+      $('#pmain').innerHTML = enVideo
+        ? `<video src="img/videos/${esc(p.id)}.mp4" poster="img/videos/${esc(p.id)}.jpg" muted loop playsinline autoplay></video>`
+        : `<img src="${esc(p.img[0])}" alt="${esc(p.n)}">`;
+      $('#pvid b').textContent = enVideo ? '◼ Ver la foto' : '▶ ' + VID[p.id];
+    };
+  }
   $('#wafloat').href = waLink(`Hola, tengo una duda sobre: ${p.n} (ref ${p.id})`);
   window.scrollTo(0, 0);
   document.title = p.n + ' | ' + T.nombre;
