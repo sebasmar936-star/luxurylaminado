@@ -16,4 +16,13 @@ window.TIENDA = {
   entregaMax: 6,
   // Garantía: la misma que da el proveedor (Dropi, Labodega): 10 días por cambio de color
   garantia: "10 días desde que la recibes, por defecto de fábrica o cambio de color",
+  // Videos cortos (img/videos/<id>.mp4 + .jpg) que salen en la página de producto.
+  // Son videos ilustrativos hechos con Flow a partir de la foto real de la joya.
+  videos: {
+    "2325635": "Así se ve puesto",
+    "2375151": "Así se ve puesta",
+    "2334816": "Así se ve de cerca",
+    "2292076": "Así se ven de cerca",
+    "2372476": "Así se ven puestas",
+  },
 };
