@@ -30,7 +30,7 @@ const PASOS = [
   ['Despachamos', 'Te enviamos la guía para que sigas tu paquete.'],
   ['Te llega a casa', `En ${T.entregaMin} a ${T.entregaMax} días hábiles. Si elegiste contraentrega, pagas al recibir.`],
 ];
-const PFAQ = ['¿Qué es el oro laminado 18K?', '¿Por qué cuesta menos que el oro macizo?', '¿Tengo que pagar en la página?', '¿Por qué la garantía es de 10 días?', '¿Cuánto tarda el envío?'];
+const PFAQ = ['¿Qué es el oro laminado 18K?', '¿Por qué cuesta menos que el oro macizo?', '¿Tengo que pagar en la página?', '¿Por qué la garantía es de 30 días?', '¿Cuánto tarda el envío?'];
 
 // ---------- fecha estimada de entrega (días hábiles lun-vie, aproximada) ----------
 const habiles = n => { const d = new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) k++; } return d; };
@@ -71,7 +71,7 @@ const oroHTML = () => `
       <tr><td>Brillo</td><td class="y">De oro 18K</td><td class="n">Dorado que se apaga</td><td>De oro</td></tr>
       <tr><td>Color</td><td class="y">Más resistente, dura con cuidado básico</td><td class="n">Se pela rápido</td><td>Permanente</td></tr>
       <tr><td>Precio</td><td class="y">Desde ${cop(Math.min(...P.map(p => p.pa)))}</td><td>Bajo</td><td class="n">Muy alto</td></tr>
-      <tr><td>Garantía</td><td class="y">10 días por defecto o cambio de color</td><td class="n">Casi nunca</td><td>Depende</td></tr>
+      <tr><td>Garantía</td><td class="y">30 días por defecto o cambio de color</td><td class="n">Casi nunca</td><td>Depende</td></tr>
     </table>
   </div>
   <div>
@@ -88,12 +88,12 @@ const FAQ = [
   ['¿Tengo que pagar en la página?', 'No. En la página solo eliges tu joya y llenas tus datos. Al tocar "Enviar por WhatsApp" nos llega tu pedido escrito y te confirmamos. Si eliges pagar ya, te mandamos el link de pago por WhatsApp después de confirmar.'],
   ['¿Qué pasa después de enviar mi pedido?', 'Te escribimos por WhatsApp para confirmar tus datos. Despachamos y te mandamos la guía de la transportadora para que sigas tu paquete. Si es contraentrega, pagas en efectivo cuando te llega.'],
   ['¿Se pone negro o verde?', 'Con uso normal no. Para que dure: evita cloro, perfume directo y químicos, y guárdala seca.'],
-  ['¿Por qué la garantía es de 10 días?', 'No es porque la joya sea falsa: es oro laminado 18K. Un defecto de fabricación se nota en los primeros días, y para eso son los 10 días. Después, el brillo depende sobre todo del cuidado (perfume, cloro, sudor, agua de mar), por eso las garantías del oro laminado son cortas.'],
+  ['¿Por qué la garantía es de 30 días?', 'No es porque la joya sea falsa: es oro laminado 18K. Un defecto de fabricación se nota en los primeros días, y para eso son los 30 días. Después, el brillo depende sobre todo del cuidado (perfume, cloro, sudor, agua de mar), por eso las garantías del oro laminado son cortas.'],
   ['¿Por qué es más barato pagando ya?', `Porque nos ahorramos el costo de recaudo y de devoluciones del pago contraentrega, y te lo pasamos a ti: pagas 20% menos que el precio regular y el envío es gratis. El precio regular es el que pagas en contraentrega.`],
   ['¿Cómo pago?', 'Pagas ya por Nequi o Mercado Pago (tarjeta, PSE) con descuento y envío gratis, o pagas en efectivo cuando te llega (contraentrega).'],
   ['¿Cuánto tarda el envío?', `Entre ${T.entregaMin} y ${T.entregaMax} días hábiles según tu ciudad. Te enviamos la guía por WhatsApp para que sigas tu paquete.`],
   ['¿Es seguro pagar antes?', 'Sí. Primero confirmamos tu pedido por WhatsApp y después te enviamos el link oficial de Mercado Pago (o Nequi) con el valor exacto. Si prefieres, eliges contraentrega y pagas al recibir.'],
-  ['¿Puedo cambiar mi joya?', 'Sí, dentro de los 10 días desde que la recibes, si tiene un defecto de fábrica o cambia de color. Escríbenos por WhatsApp con fotos y tu número de pedido.'],
+  ['¿Puedo cambiar mi joya?', 'Sí, dentro de los 30 días desde que la recibes, si tiene un defecto de fábrica o cambia de color. Escríbenos por WhatsApp con fotos y tu número de pedido.'],
 ];
 $('#faqs').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
@@ -160,14 +160,14 @@ const view = id => {
           <div><span>💳</span><span><span class="g">Pagando ya: envío GRATIS</span> y ${cop(p.pc - p.pa)} menos por pieza (-${pct(p)}%). Nequi, tarjeta o PSE con Mercado Pago.</span></div>
           <div><span>🚚</span><span><b>Contraentrega:</b> pagas el precio regular ${cop(p.pc)} en efectivo al recibir, con el envío incluido. Confirmamos tu pedido por WhatsApp antes de despacharlo.</span></div></div>
         <div class="paychips"><span>NEQUI</span><span>MERCADO PAGO</span><span>TARJETA</span><span>PSE</span><span>CONTRAENTREGA</span></div>
-        <div class="sure"><span>Oro laminado 18K</span><span>Envío a toda Colombia</span><span>Garantía 10 días</span><span>Atención por WhatsApp</span></div>
+        <div class="sure"><span>Oro laminado 18K</span><span>Envío a toda Colombia</span><span>Garantía 30 días</span><span>Atención por WhatsApp</span></div>
       </div>
     </div></div>
     <div class="pdetail">
       <section class="w sec"><p class="eyebrow dk">Detalles</p><h2>Características</h2>
         <div class="specs">${specs}<div><b>Categoría</b>${esc(p.cat)}</div><div><b>Para</b>${esc(p.seg.map(s => OJO[s] || s).join(', '))}</div><div><b>Envío</b>${T.entregaMin} a ${T.entregaMax} días hábiles</div></div>
         <p class="lbl" style="color:var(--gold3);margin-top:30px">Lo que recibes</p>
-        <div class="inbox"><div><i>✓</i><span>${esc(p.n)}<small>Revisada antes de despacharla.</small></span></div><div><i>✓</i><span>Garantía de 10 días<small>Por defecto de fábrica o cambio de color.</small></span></div><div><i>✓</i><span>Guía de envío por WhatsApp<small>Para que sigas tu paquete.</small></span></div><div><i>✓</i><span>Caja de regalo opcional<small>+${cop(T.cajaRegalo)} al finalizar tu pedido.</small></span></div></div>
+        <div class="inbox"><div><i>✓</i><span>${esc(p.n)}<small>Revisada antes de despacharla.</small></span></div><div><i>✓</i><span>Garantía de 30 días<small>Por defecto de fábrica o cambio de color.</small></span></div><div><i>✓</i><span>Guía de envío por WhatsApp<small>Para que sigas tu paquete.</small></span></div><div><i>✓</i><span>Caja de regalo opcional<small>+${cop(T.cajaRegalo)} al finalizar tu pedido.</small></span></div></div>
       </section>
       <section class="w sec"><p class="eyebrow dk">Sin enredos</p><h2>Así funciona tu compra</h2>
         <ol class="psteps">${PASOS.map(([t, d], i) => `<li><i>${i + 1}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></section>
